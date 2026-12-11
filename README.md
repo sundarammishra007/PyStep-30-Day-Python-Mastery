@@ -51,6 +51,6 @@ python -m pytest -q
 ```
 
 ## Architecture
-HTML, CSS and vanilla JavaScript render the JSON curriculum. Pyodide executes Python in a browser worker. Standalone Python examples live in python/; Pytest validates every example. GitHub Actions checks Python and JavaScript and deploys static assets to Pages. Enable Pages with GitHub Actions as the source in repository settings.
+HTML, CSS and vanilla JavaScript render the JSON curriculum. Pyodide executes Python in a browser worker. Standalone Python examples live in python/; Pytest validates every example. GitHub Actions checks Python and JavaScript. GitHub Pages serves the static website directly from main / (root). The .nojekyll file disables Jekyll processing.
 
 Created by Sundaram Mishra.
