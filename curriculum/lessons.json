@@ -1,0 +1,392 @@
+[
+  {
+    "day": 1,
+    "title": "Hello Python",
+    "concept": "print displays text.",
+    "code": "print('Hello, Python!')",
+    "exercise": "Print your name.",
+    "question": "Which function displays text?",
+    "correct": "print",
+    "options": [
+      "print",
+      "input"
+    ]
+  },
+  {
+    "day": 2,
+    "title": "Variables",
+    "concept": "Assignment binds a name to a value.",
+    "code": "city = 'Patna'\nprint(city)",
+    "exercise": "Store your city.",
+    "question": "Assignment operator?",
+    "correct": "=",
+    "options": [
+      "==",
+      "="
+    ]
+  },
+  {
+    "day": 3,
+    "title": "Types",
+    "concept": "Integers, floats and strings represent different values.",
+    "code": "print(type(42).__name__)",
+    "exercise": "Inspect a float.",
+    "question": "Type of 42?",
+    "correct": "int",
+    "options": [
+      "int",
+      "str"
+    ]
+  },
+  {
+    "day": 4,
+    "title": "Arithmetic",
+    "concept": "Modulo gives the remainder.",
+    "code": "print(17 % 5)",
+    "exercise": "Find 25 modulo 4.",
+    "question": "Remainder operator?",
+    "correct": "%",
+    "options": [
+      "/",
+      "%"
+    ]
+  },
+  {
+    "day": 5,
+    "title": "Strings",
+    "concept": "Strings support methods and indexing.",
+    "code": "print('python'.upper())",
+    "exercise": "Uppercase your name.",
+    "question": "Uppercase method?",
+    "correct": "upper()",
+    "options": [
+      "upper()",
+      "append()"
+    ]
+  },
+  {
+    "day": 6,
+    "title": "Booleans",
+    "concept": "Comparisons produce Boolean values.",
+    "code": "print(7 > 3)",
+    "exercise": "Compare two numbers.",
+    "question": "Result of 7 > 3?",
+    "correct": "True",
+    "options": [
+      "False",
+      "True"
+    ]
+  },
+  {
+    "day": 7,
+    "title": "Conditionals",
+    "concept": "if selects a branch.",
+    "code": "age = 18\nif age >= 18:\n    print('Adult')\nelse:\n    print('Minor')",
+    "exercise": "Change age to 16.",
+    "question": "Alternative branch?",
+    "correct": "else",
+    "options": [
+      "else",
+      "for"
+    ]
+  },
+  {
+    "day": 8,
+    "title": "For loops",
+    "concept": "for iterates over a sequence.",
+    "code": "for n in range(3):\n    print(n)",
+    "exercise": "Print 1 through 5.",
+    "question": "Length of range(3)?",
+    "correct": "3",
+    "options": [
+      "4",
+      "3"
+    ]
+  },
+  {
+    "day": 9,
+    "title": "While loops",
+    "concept": "while repeats while a condition holds.",
+    "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+    "exercise": "Count down from five.",
+    "question": "What ends this loop?",
+    "correct": "Decrement n",
+    "options": [
+      "Decrement n",
+      "Remove condition"
+    ]
+  },
+  {
+    "day": 10,
+    "title": "Lists",
+    "concept": "Lists are mutable ordered collections.",
+    "code": "items = ['pen', 'book']\nitems.append('bag')\nprint(items)",
+    "exercise": "Add another item.",
+    "question": "Add item method?",
+    "correct": "append()",
+    "options": [
+      "upper()",
+      "append()"
+    ]
+  },
+  {
+    "day": 11,
+    "title": "Tuples",
+    "concept": "Tuples are immutable sequences.",
+    "code": "x, y = (2, 5)\nprint(x, y)",
+    "exercise": "Unpack three values.",
+    "question": "Can tuple elements be reassigned?",
+    "correct": "No",
+    "options": [
+      "No",
+      "Yes"
+    ]
+  },
+  {
+    "day": 12,
+    "title": "Sets",
+    "concept": "Sets contain unique elements.",
+    "code": "print(sorted(set([1, 1, 2, 3])))",
+    "exercise": "Remove duplicates.",
+    "question": "Do sets retain duplicates?",
+    "correct": "No",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "day": 13,
+    "title": "Dictionaries",
+    "concept": "Dictionaries map keys to values.",
+    "code": "student = {'name': 'Ada', 'score': 90}\nprint(student['score'])",
+    "exercise": "Add a subject key.",
+    "question": "Retrieve a value using?",
+    "correct": "Its key",
+    "options": [
+      "Its key",
+      "Its color"
+    ]
+  },
+  {
+    "day": 14,
+    "title": "Functions",
+    "concept": "Functions encapsulate reusable behavior.",
+    "code": "def square(n):\n    return n * n\nprint(square(5))",
+    "exercise": "Write a cube function.",
+    "question": "Return keyword?",
+    "correct": "return",
+    "options": [
+      "break",
+      "return"
+    ]
+  },
+  {
+    "day": 15,
+    "title": "Parameters",
+    "concept": "Default arguments provide fallback values.",
+    "code": "def greet(name='friend'):\n    return 'Hello ' + name\nprint(greet())",
+    "exercise": "Pass your name.",
+    "question": "Default name?",
+    "correct": "friend",
+    "options": [
+      "friend",
+      "None"
+    ]
+  },
+  {
+    "day": 16,
+    "title": "Scope",
+    "concept": "Local variables belong to a function.",
+    "code": "def demo():\n    local = 10\n    return local\nprint(demo())",
+    "exercise": "Create a local variable.",
+    "question": "Where is local defined?",
+    "correct": "Inside demo",
+    "options": [
+      "Everywhere",
+      "Inside demo"
+    ]
+  },
+  {
+    "day": 17,
+    "title": "Comprehensions",
+    "concept": "Comprehensions build collections.",
+    "code": "print([n*n for n in range(5)])",
+    "exercise": "Build even numbers.",
+    "question": "First square?",
+    "correct": "0",
+    "options": [
+      "0",
+      "1"
+    ]
+  },
+  {
+    "day": 18,
+    "title": "Exceptions",
+    "concept": "try and except handle errors.",
+    "code": "try:\n    print(int('abc'))\nexcept ValueError:\n    print('Invalid number')",
+    "exercise": "Convert a valid number.",
+    "question": "Caught error?",
+    "correct": "ValueError",
+    "options": [
+      "KeyError",
+      "ValueError"
+    ]
+  },
+  {
+    "day": 19,
+    "title": "Modules",
+    "concept": "Import reusable library functions.",
+    "code": "import math\nprint(math.sqrt(81))",
+    "exercise": "Find sqrt of 144.",
+    "question": "Module providing sqrt?",
+    "correct": "math",
+    "options": [
+      "math",
+      "json"
+    ]
+  },
+  {
+    "day": 20,
+    "title": "Files",
+    "concept": "Path can read and write text.",
+    "code": "from pathlib import Path\np = Path('notes.txt')\np.write_text('Hello')\nprint(p.read_text())",
+    "exercise": "Write a different message.",
+    "question": "Read method?",
+    "correct": "read_text()",
+    "options": [
+      "append()",
+      "read_text()"
+    ]
+  },
+  {
+    "day": 21,
+    "title": "JSON",
+    "concept": "JSON represents structured data.",
+    "code": "import json\nprint(json.dumps({'score': 10}))",
+    "exercise": "Encode a list.",
+    "question": "Encoding method?",
+    "correct": "dumps()",
+    "options": [
+      "dumps()",
+      "loads()"
+    ]
+  },
+  {
+    "day": 22,
+    "title": "Classes",
+    "concept": "Classes define object behavior.",
+    "code": "class Student:\n    def __init__(self, name):\n        self.name = name\nprint(Student('Ada').name)",
+    "exercise": "Create another student.",
+    "question": "Initializer?",
+    "correct": "__init__",
+    "options": [
+      "__str__",
+      "__init__"
+    ]
+  },
+  {
+    "day": 23,
+    "title": "Inheritance",
+    "concept": "Subclasses reuse parent behavior.",
+    "code": "class Animal:\n    def speak(self):\n        return 'sound'\nclass Dog(Animal):\n    pass\nprint(Dog().speak())",
+    "exercise": "Override speak.",
+    "question": "Parent class?",
+    "correct": "Animal",
+    "options": [
+      "Animal",
+      "Dog"
+    ]
+  },
+  {
+    "day": 24,
+    "title": "Sorting",
+    "concept": "sorted returns a new ordered list.",
+    "code": "print(sorted([3, 1, 2], reverse=True))",
+    "exercise": "Sort names.",
+    "question": "New list returned?",
+    "correct": "Yes",
+    "options": [
+      "No",
+      "Yes"
+    ]
+  },
+  {
+    "day": 25,
+    "title": "Dates",
+    "concept": "datetime handles calendar dates.",
+    "code": "from datetime import date\nprint(date(2026, 12, 11).isoformat())",
+    "exercise": "Create another date.",
+    "question": "ISO method?",
+    "correct": "isoformat()",
+    "options": [
+      "isoformat()",
+      "upper()"
+    ]
+  },
+  {
+    "day": 26,
+    "title": "Testing",
+    "concept": "Assertions check expected behavior.",
+    "code": "def add(a, b):\n    return a + b\nassert add(2, 3) == 5\nprint('Passed')",
+    "exercise": "Test negative numbers.",
+    "question": "Check keyword?",
+    "correct": "assert",
+    "options": [
+      "import",
+      "assert"
+    ]
+  },
+  {
+    "day": 27,
+    "title": "Calculator",
+    "concept": "Combine functions and arithmetic.",
+    "code": "def calculate(a, b, op):\n    if op == '+':\n        return a + b\n    if op == '-':\n        return a - b\n    raise ValueError('Unknown operator')\nprint(calculate(8, 3, '+'))",
+    "exercise": "Add multiplication.",
+    "question": "Unknown operator raises?",
+    "correct": "ValueError",
+    "options": [
+      "ValueError",
+      "KeyError"
+    ]
+  },
+  {
+    "day": 28,
+    "title": "Expense tracker",
+    "concept": "Aggregate numeric records.",
+    "code": "expenses = [{'amount': 50}, {'amount': 80}]\nprint(sum(e['amount'] for e in expenses))",
+    "exercise": "Add an expense.",
+    "question": "Current total?",
+    "correct": "130",
+    "options": [
+      "80",
+      "130"
+    ]
+  },
+  {
+    "day": 29,
+    "title": "Quiz project",
+    "concept": "Compare answers to score a quiz.",
+    "code": "answers = ['a', 'b', 'a']\nkey = ['a', 'b', 'c']\nprint(sum(a == b for a, b in zip(answers, key)))",
+    "exercise": "Improve the score.",
+    "question": "Current score?",
+    "correct": "2",
+    "options": [
+      "2",
+      "3"
+    ]
+  },
+  {
+    "day": 30,
+    "title": "Final project",
+    "concept": "Combine functions, data and validation.",
+    "code": "def report(scores):\n    if not scores:\n        return 0\n    return sum(scores) / len(scores)\nprint(report([80, 90, 100]))",
+    "exercise": "Add highest score and tests.",
+    "question": "Average?",
+    "correct": "90",
+    "options": [
+      "100",
+      "90"
+    ]
+  }
+]

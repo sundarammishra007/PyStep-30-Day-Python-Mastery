@@ -1,0 +1,2 @@
+city = 'Patna'
+print(city)

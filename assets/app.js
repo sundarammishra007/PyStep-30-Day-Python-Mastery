@@ -1,0 +1,16 @@
+'use strict';
+const $=id=>document.getElementById(id);
+let lessons=[],current=0,worker=null,timer=null,passed=false;
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+const stored=read('pystep-completed',[]);
+let done=new Set(Array.isArray(stored)?stored.filter(n=>Number.isInteger(n)&&n>=1&&n<=30):[]);
+function renderNav(){$('days').replaceChildren();lessons.forEach((l,i)=>{const b=document.createElement('button');b.textContent=(done.has(l.day)?'✓ ':'')+'Day '+l.day+' · '+l.title;b.setAttribute('aria-current',String(i===current));b.onclick=()=>show(i);$('days').append(b)});$('progress').value=done.size;$('status').textContent=done.size+'/30 complete · '+(done.size===30?'Python finisher':done.size>=15?'Halfway hero':done.size>=7?'Week one badge':'Getting started')}
+function stop(message){clearTimeout(timer);if(worker)worker.terminate();worker=null;$('run').disabled=!lessons.length;if(message)$('output').textContent=message}
+function show(i){stop();current=i;passed=false;const l=lessons[i];$('title').textContent='Day '+l.day+' — '+l.title;$('concept').textContent=l.concept;$('code').value=l.code;$('exercise').textContent=l.exercise;$('question').textContent=l.question;$('feedback').textContent='';$('output').textContent='Output appears here.';$('complete').disabled=true;$('reset').disabled=false;$('options').replaceChildren();l.options.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{passed=o===l.correct;$('feedback').textContent=passed?'Correct!':'Try again.';$('complete').disabled=!passed};$('options').append(b)});renderNav()}
+$('complete').onclick=()=>{if(passed){done.add(lessons[current].day);save('pystep-completed',[...done]);renderNav();$('feedback').textContent='Lesson completed!'}};
+$('reset').onclick=()=>{$('code').value=lessons[current].code};
+$('stop').onclick=()=>stop('Execution stopped.');
+$('run').onclick=()=>{stop();$('run').disabled=true;$('output').textContent='Loading Python runtime…';worker=new Worker('assets/worker.js');worker.onmessage=e=>{if(e.data.type==='ready'){$('output').textContent='';worker.postMessage($('code').value)}else if(e.data.type==='output'){if($('output').textContent.length>50000){stop('Output limit reached.');return}$('output').textContent+=e.data.text+'\n'}else if(e.data.type==='done'){stop();if(!$('output').textContent)$('output').textContent='Finished (no output).'}else stop(e.data.text)};worker.onerror=()=>stop('Python runtime failed to load. Check your connection.');timer=setTimeout(()=>stop('Execution timed out.'),60000)};
+$('theme').onclick=()=>{document.documentElement.toggleAttribute('data-dark');save('pystep-dark',document.documentElement.hasAttribute('data-dark'))};if(read('pystep-dark',false))document.documentElement.setAttribute('data-dark','');
+fetch('curriculum/lessons.json').then(r=>{if(!r.ok)throw Error('Curriculum unavailable');return r.json()}).then(data=>{lessons=data;show(0)}).catch(e=>{$('title').textContent=e.message});
